@@ -105,6 +105,10 @@ jobs:
         run: |
           cat > shots.sh <<'SH'
           set -x
+          adb shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+          # Wear OS ilk açılışta "Starting…" ekranında bir süre kalır.
+          sleep 120
+          adb shell input keyevent KEYCODE_WAKEUP
           adb install -r debug/wear-debug.apk
           PKG=$(aapt dump badging debug/wear-debug.apk 2>/dev/null | sed -n "s/package: name='\([^']*\)'.*/\1/p")
           [ -z "$PKG" ] && PKG=$(adb shell pm list packages | grep merkez_kisisellestirme | head -1 | cut -d: -f2 | tr -d '\r')
@@ -112,7 +116,7 @@ jobs:
           PR="{\"title\":\"İstanbul\",\"sched\":[{\"t\":$((NOW - 3600000)),\"big\":\"16:01\",\"small\":\"İkindi · Kıble 152°\"},{\"t\":$((NOW + 7200000)),\"big\":\"18:24\",\"small\":\"Akşam · Kıble 152°\"}]}"
           PZ="{\"title\":\"Günün bulmacası\",\"sched\":[{\"t\":$((NOW - 3600000)),\"big\":\"3 8 8 1\",\"small\":\"Seri: 4\"}]}"
           adb shell "am start -n $PKG/com.gamestudio100.kisisel.wear.MainActivity --es prayer '$PR' --es puzzle '$PZ'"
-          sleep 6
+          sleep 10
           adb exec-out screencap -p > uygulama.png
           adb shell am broadcast -a com.google.android.wearable.app.DEBUG_SURFACE --es operation add-tile --ecn component "$PKG/com.gamestudio100.kisisel.wear.KisiselTileService"
           sleep 4
