@@ -41,7 +41,7 @@ jobs:
           cache: true
       - name: Platform folders
         run: |
-          flutter create --platforms=android --org com.gamestudio100 --project-name merkez_kisisellestirme .
+          flutter create --platforms=android,ios --org com.gamestudio100 --project-name merkez_kisisellestirme .
           python tool/patch_platforms.py
           python tool/store_flavor.py google --tv-only
           python tool/platforms_extra.py
