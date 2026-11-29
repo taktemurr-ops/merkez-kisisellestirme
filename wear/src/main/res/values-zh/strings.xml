@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">个性化</string>
+    <string name="tile_label">礼拜时间与朝向 · 每日谜题</string>
+    <string name="empty_hint">请在手机应用中添加礼拜时间或每日谜题小组件。</string>
+</resources>

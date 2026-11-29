@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Personnaliser</string>
+    <string name="tile_label">Heure de prière et qibla · Énigme du jour</string>
+    <string name="empty_hint">Ajoute le widget heure de prière ou énigme du jour dans l’appli du téléphone.</string>
+</resources>

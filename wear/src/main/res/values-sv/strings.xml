@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Anpassa</string>
+    <string name="tile_label">Bönetid och qibla · Dagens gåta</string>
+    <string name="empty_hint">Lägg till widgeten bönetid eller dagens pussel i appen på mobilen.</string>
+</resources>

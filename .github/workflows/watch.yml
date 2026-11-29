@@ -1,0 +1,55 @@
+name: Apple Watch (pilot) - imzasız derleme
+
+# Saat uygulaması + komplikasyonlar (ios_watch/) ve iPhone widget uzantısı
+# eklenmiş Runner'ın imzasız derlemesi. Mağaza derlemesine (ios.yml) yalnız
+# vars.KISISEL_WATCH == '1' ise girer.
+on:
+  pull_request:
+    paths: ["ios_watch/**", "tool/add_watch.rb", ".github/workflows/watch.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: watch-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: "3.47.9"
+
+jobs:
+  watch:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install pillow==11.0.0
+          python tool/generate_assets.py
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: |
+          flutter create --platforms=ios --org com.gamestudio100 --project-name merkez_kisisellestirme .
+          python tool/patch_platforms.py
+          flutter pub get
+          dart run flutter_launcher_icons
+          dart run flutter_native_splash:create
+      - name: Widget uzantısı ve saat hedefleri
+        run: |
+          gem install xcodeproj --no-document
+          ruby tool/add_ios_widget.rb
+          ruby tool/add_watch.rb
+      - name: Build iOS (unsigned, saat uygulamasıyla)
+        run: flutter build ios --release --no-codesign
+      - name: Saat uygulaması pakette mi
+        run: |
+          ls -la build/ios/iphoneos/Runner.app/Watch
+          ls build/ios/iphoneos/Runner.app/Watch/KisiselWatch.app/PlugIns
+          du -sh build/ios/iphoneos/Runner.app build/ios/iphoneos/Runner.app/Watch build/ios/iphoneos/Runner.app/PlugIns

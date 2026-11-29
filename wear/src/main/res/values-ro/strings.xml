@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Personalizare</string>
+    <string name="tile_label">Ora rugăciunii și qibla · Puzzle-ul zilei</string>
+    <string name="empty_hint">Adaugă în aplicația de pe telefon widgetul ora rugăciunii sau puzzle-ul zilei.</string>
+</resources>

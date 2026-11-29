@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Персоналізація</string>
+    <string name="tile_label">Час намазу й кібла · Головоломка дня</string>
+    <string name="empty_hint">Додай у застосунку на телефоні віджет часу намазу або головоломки дня.</string>
+</resources>

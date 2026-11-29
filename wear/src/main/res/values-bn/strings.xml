@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ব্যক্তিগতকরণ</string>
+    <string name="tile_label">নামাজের সময় ও কিবলা · আজকের ধাঁধা</string>
+    <string name="empty_hint">ফোনের অ্যাপে নামাজের সময় বা আজকের ধাঁধার উইজেট যোগ করুন।</string>
+</resources>

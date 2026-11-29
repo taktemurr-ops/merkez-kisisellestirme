@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">I-personalize</string>
+    <string name="tile_label">Oras ng dasal at qibla · Palaisipan ngayong araw</string>
+    <string name="empty_hint">Idagdag ang widget ng oras ng dasal o puzzle ng araw sa app sa phone.</string>
+</resources>

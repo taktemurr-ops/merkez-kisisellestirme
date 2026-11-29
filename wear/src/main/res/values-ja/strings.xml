@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">カスタマイズ</string>
+    <string name="tile_label">礼拝時刻とキブラ · 今日のパズル</string>
+    <string name="empty_hint">スマホのアプリで礼拝時刻または今日のパズルのウィジェットを追加してください。</string>
+</resources>

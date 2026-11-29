@@ -23,3 +23,19 @@ hazırdır, hedef isteğe bağlı eklenir.
    File → New → Target → Widget Extension ve bu klasördeki dosyalar.)
 3. Uygulama, widget aracı açıldığında ve pano değiştiğinde verileri
    `HomeWidget.saveWidgetData` ile yazar, `KisiselWidgets.<tür>` widget'larını yeniler.
+
+## Apple Watch (pilot)
+`ios_watch/`: watchOS 9+ saat uygulaması (`KisiselWatch`) ve komplikasyonlar
+(`KisiselWatchWidgets`: köşe, daire, dikdörtgen, satır) — sıradaki namaz vakti
+ve günün bulmacası. iPhone, widget verisini (App Group `w_prayer`, `w_puzzle`)
+WatchConnectivity ile saate gönderir (`ios_watch/Runner/WatchBridge.swift`);
+saat aynı App Group adıyla kendi tarafında saklar, komplikasyonlar oradan okur.
+
+Açmak için (widget uzantısı açık olmalı):
+1. Apple Developer → Identifiers: `<uygulama kimliği>.watchkitapp` ve
+   `<uygulama kimliği>.watchkitapp.KisiselWatchWidgets` kimliklerini oluşturup
+   ikisine de App Groups → `group.com.gamestudio100.kisisel` ekleyin.
+2. GitHub → Settings → Variables → `KISISEL_WATCH` = `1`. ios.yml
+   `tool/add_watch.rb` ile hedefleri ekler; `.github/workflows/watch.yml` imzasız
+   derlemeyi denetler. TestFlight iş akışında imzalama profilleri bu iki kimlik
+   için de tanımlanmalıdır.

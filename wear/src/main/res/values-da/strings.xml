@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tilpas</string>
+    <string name="tile_label">Bønnetid og qibla · Dagens gåde</string>
+    <string name="empty_hint">Tilføj widgetten bønnetid eller dagens gåde i appen på telefonen.</string>
+</resources>

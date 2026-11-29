@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Cá nhân hóa</string>
+    <string name="tile_label">Giờ cầu nguyện và Qibla · Câu đố hôm nay</string>
+    <string name="empty_hint">Thêm tiện ích giờ cầu nguyện hoặc câu đố hôm nay trong ứng dụng trên điện thoại.</string>
+</resources>

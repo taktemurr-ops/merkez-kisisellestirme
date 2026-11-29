@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kişiselleştirme</string>
+    <string name="tile_label">Namaz vakti ve kıble · Günün bulmacası</string>
+    <string name="empty_hint">Telefondaki uygulamada namaz vakti ya da günün bulmacası widget\'ını ekleyin.</string>
+</resources>

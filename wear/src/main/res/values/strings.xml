@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Personalize</string>
+    <string name="tile_label">Prayer time &amp; qibla · Daily puzzle</string>
+    <string name="empty_hint">Add the prayer time or daily puzzle widget in the app on your phone.</string>
+</resources>

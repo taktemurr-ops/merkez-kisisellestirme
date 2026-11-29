@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mukauta</string>
+    <string name="tile_label">Rukousaika ja qibla · Päivän pulma</string>
+    <string name="empty_hint">Lisää puhelimen sovelluksessa rukousajan tai päivän pulman widget.</string>
+</resources>
