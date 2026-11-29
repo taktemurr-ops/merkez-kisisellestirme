@@ -4,3 +4,8 @@
 "w_countdown" = "카운트다운";
 "w_note" = "메모";
 "w_battery" = "배터리";
+"w_prayer" = "기도 시간과 키블라";
+"w_puzzle" = "오늘의 퍼즐";
+"w_habit" = "습관";
+"w_tally" = "카운터";
+"w_fx" = "환율";

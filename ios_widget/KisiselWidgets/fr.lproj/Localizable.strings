@@ -4,3 +4,8 @@
 "w_countdown" = "Compte à rebours";
 "w_note" = "Note";
 "w_battery" = "Batterie";
+"w_prayer" = "Heure de prière et qibla";
+"w_puzzle" = "Énigme du jour";
+"w_habit" = "Habitude";
+"w_tally" = "Compteur";
+"w_fx" = "Taux de change";

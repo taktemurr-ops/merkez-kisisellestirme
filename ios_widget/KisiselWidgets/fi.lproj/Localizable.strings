@@ -4,3 +4,8 @@
 "w_countdown" = "Lähtölaskenta";
 "w_note" = "Muistiinpano";
 "w_battery" = "Akku";
+"w_prayer" = "Rukousaika ja qibla";
+"w_puzzle" = "Päivän pulma";
+"w_habit" = "Tapa";
+"w_tally" = "Laskuri";
+"w_fx" = "Valuuttakurssi";

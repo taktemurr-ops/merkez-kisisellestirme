@@ -4,3 +4,8 @@
 "w_countdown" = "Visszaszámláló";
 "w_note" = "Jegyzet";
 "w_battery" = "Akkumulátor";
+"w_prayer" = "Imaidő és kibla";
+"w_puzzle" = "Napi fejtörő";
+"w_habit" = "Szokás";
+"w_tally" = "Számláló";
+"w_fx" = "Árfolyam";

@@ -4,3 +4,8 @@
 "w_countdown" = "Aftellen";
 "w_note" = "Notitie";
 "w_battery" = "Batterij";
+"w_prayer" = "Gebedstijd en qibla";
+"w_puzzle" = "Puzzel van de dag";
+"w_habit" = "Gewoonte";
+"w_tally" = "Teller";
+"w_fx" = "Wisselkoers";

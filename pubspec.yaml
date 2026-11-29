@@ -18,7 +18,7 @@ dependencies:
   kisisel_motoru:
     git:
       url: https://github.com/taktemurr-ops/kisisel-motoru
-      ref: c28a97d87770c774b687bd2924667502cb992b3b
+      ref: 9803e70899068b981f1f417985bf5028261d445b
   # Merkezdeki araçlar (her biri kendi deposunda)
   uyg_canli_duvar_kagidi:
     git:
@@ -89,7 +89,7 @@ dependency_overrides:
   kisisel_motoru:
     git:
       url: https://github.com/taktemurr-ops/kisisel-motoru
-      ref: c28a97d87770c774b687bd2924667502cb992b3b
+      ref: 9803e70899068b981f1f417985bf5028261d445b
 
 dev_dependencies:
   flutter_test:

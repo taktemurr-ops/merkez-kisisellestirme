@@ -4,3 +4,8 @@
 "w_countdown" = "Countdown";
 "w_note" = "Note";
 "w_battery" = "Battery";
+"w_prayer" = "Prayer time & qibla";
+"w_puzzle" = "Daily puzzle";
+"w_habit" = "Habit";
+"w_tally" = "Tally counter";
+"w_fx" = "Exchange rate";

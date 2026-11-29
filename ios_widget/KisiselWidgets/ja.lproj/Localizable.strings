@@ -4,3 +4,8 @@
 "w_countdown" = "カウントダウン";
 "w_note" = "メモ";
 "w_battery" = "電池";
+"w_prayer" = "礼拝時刻とキブラ";
+"w_puzzle" = "今日のパズル";
+"w_habit" = "習慣";
+"w_tally" = "カウンター";
+"w_fx" = "為替レート";

@@ -4,3 +4,8 @@
 "w_countdown" = "倒计时";
 "w_note" = "便签";
 "w_battery" = "电量";
+"w_prayer" = "礼拜时间与朝向";
+"w_puzzle" = "每日谜题";
+"w_habit" = "习惯";
+"w_tally" = "计数器";
+"w_fx" = "汇率";

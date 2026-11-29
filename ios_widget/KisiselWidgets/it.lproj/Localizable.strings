@@ -4,3 +4,8 @@
 "w_countdown" = "Conto alla rovescia";
 "w_note" = "Nota";
 "w_battery" = "Batteria";
+"w_prayer" = "Orario preghiera e qibla";
+"w_puzzle" = "Rompicapo del giorno";
+"w_habit" = "Abitudine";
+"w_tally" = "Contatore";
+"w_fx" = "Tasso di cambio";

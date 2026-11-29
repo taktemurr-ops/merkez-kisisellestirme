@@ -1,7 +1,8 @@
 // Kişiselleştirme – iOS ana ekran widget'ları (WidgetKit).
 // Veri, Flutter tarafında home_widget ile App Group'a yazılır:
-//   anahtar "w_<tür>" (clock, date, countdown, note, battery) → JSON
-//   { c0, c1, c2, fg (ARGB), title, text, date (ms), days, hours, passed, pick, label }
+//   anahtar "w_<tür>" (clock, date, countdown, note, battery, prayer, puzzle, habit, tally, fx) → JSON
+//   { c0, c1, c2, fg (ARGB), title, text, date (ms), days, hours, passed, pick, label,
+//     sched: [{ t (ms), big, small }] (namaz/bulmaca/alışkanlık/döviz), count (sayaç) }
 // Kurulum: ../README.md
 import SwiftUI
 import UIKit
@@ -22,6 +23,8 @@ struct TileData {
     var passed = ""
     var pick = ""
     var label = ""
+    var sched: [(Date, String, String)] = []
+    var count = 0
 
     static func load(_ type: String) -> TileData {
         var d = TileData()
@@ -41,7 +44,21 @@ struct TileData {
         d.passed = j["passed"] as? String ?? ""
         d.pick = j["pick"] as? String ?? ""
         d.label = j["label"] as? String ?? ""
+        d.count = (j["count"] as? NSNumber)?.intValue ?? 0
+        if let arr = j["sched"] as? [[String: Any]] {
+            d.sched = arr.map { e in
+                (Date(timeIntervalSince1970: ((e["t"] as? NSNumber)?.doubleValue ?? 0) / 1000),
+                 e["big"] as? String ?? "", e["small"] as? String ?? "")
+            }
+        }
         return d
+    }
+
+    /// Çizelgede [at] anına uyan son satır.
+    func line(at: Date) -> (String, String)? {
+        var best = sched.first.map { ($0.1, $0.2) }
+        for e in sched where e.0 <= at { best = (e.1, e.2) }
+        return best
     }
 }
 
@@ -70,6 +87,13 @@ struct TileProvider: TimelineProvider {
         let now = Date()
         let data = TileData.load(type)
         // Saat/tarih metinleri sistem tarafından canlı güncellenir; diğerleri 30 dakikada bir.
+        // Çizelgeli türlerde (namaz vakti, günün bulmacası, alışkanlık) her değişim anına bir giriş.
+        let changes = data.sched.map { $0.0 }.filter { $0 > now }.prefix(24)
+        if !changes.isEmpty {
+            let entries = [TileEntry(date: now, data: data)] + changes.map { TileEntry(date: $0, data: data) }
+            completion(Timeline(entries: entries, policy: .atEnd))
+            return
+        }
         let entries = (0..<4).map { TileEntry(date: now.addingTimeInterval(Double($0) * 1800), data: data) }
         completion(Timeline(entries: entries, policy: .atEnd))
     }
@@ -107,6 +131,14 @@ struct TileView: View {
             case "note":
                 if !d.title.isEmpty { Text(d.title).font(.footnote).opacity(0.8).lineLimit(2) }
                 Text(d.text.isEmpty ? "…" : d.text).font(.headline).lineLimit(5).multilineTextAlignment(.center)
+            case "prayer", "puzzle", "habit", "fx":
+                if !d.title.isEmpty { Text(d.title).font(.footnote).opacity(0.8).lineLimit(1) }
+                let l = d.line(at: entry.date)
+                Text(l?.0 ?? "…").font(.system(size: type == "fx" ? 24 : 30, weight: .heavy)).minimumScaleFactor(0.5).lineLimit(1)
+                if let small = l?.1, !small.isEmpty { Text(small).font(.caption).opacity(0.8).lineLimit(2) }
+            case "tally":
+                if !d.title.isEmpty { Text(d.title).font(.footnote).opacity(0.8).lineLimit(1) }
+                Text("\(d.count)").font(.system(size: 40, weight: .heavy))
             default:
                 let level = UIDevice.current.batteryLevel
                 Text(d.label).font(.footnote).opacity(0.8)
@@ -155,5 +187,10 @@ struct KisiselWidgetBundle: WidgetBundle {
         TileWidget(kind: "KisiselWidgets.countdown", type: "countdown", name: "w_countdown")
         TileWidget(kind: "KisiselWidgets.note", type: "note", name: "w_note")
         TileWidget(kind: "KisiselWidgets.battery", type: "battery", name: "w_battery")
+        TileWidget(kind: "KisiselWidgets.prayer", type: "prayer", name: "w_prayer")
+        TileWidget(kind: "KisiselWidgets.puzzle", type: "puzzle", name: "w_puzzle")
+        TileWidget(kind: "KisiselWidgets.habit", type: "habit", name: "w_habit")
+        TileWidget(kind: "KisiselWidgets.tally", type: "tally", name: "w_tally")
+        TileWidget(kind: "KisiselWidgets.fx", type: "fx", name: "w_fx")
     }
 }

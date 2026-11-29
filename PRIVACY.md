@@ -1,6 +1,6 @@
 # Gizlilik Politikası · Privacy Policy — Kişiselleştirme / Personalize
 
-_Son güncelleme / Last updated: 2026-11-26_
+_Son güncelleme / Last updated: 2026-11-29_
 
 ## Türkçe
 - Duvar kağıtları, ikonlar, sesler ve saatler cihazınızda **kodla üretilir**; internet gerekmez. Ayarlarınız yalnızca cihazınızda saklanır.
@@ -8,6 +8,8 @@ _Son güncelleme / Last updated: 2026-11-26_
 - Dosyalar (PNG, WAV) yalnızca siz istediğinizde, sistemin "Farklı kaydet" penceresiyle seçtiğiniz yere kaydedilir.
 - Uygulama kilit ekranınızı, duvar kağıdınızı, başlatıcı ikonlarınızı veya zil sesinizi **kendisi değiştirmez**; kaydettiğiniz dosyayı siz seçersiniz.
 - Pil bilgisi yalnızca saat ve pano ekranında, açıkken gösterilir; saklanmaz.
+- Ana ekran widget'ları: namaz vakti ve kıble, listeden seçtiğiniz şehrin koordinatıyla cihazda hesaplanır; konum izni istenmez. Günün bulmacası, alışkanlık ve sayaç verileri yalnızca cihazda kalır.
+- Döviz kuru widget'ı (yalnız eklerseniz): Avrupa Merkez Bankası'nın herkese açık günlük kur dosyası (ecb.europa.eu) en çok 6 saatte bir indirilir. İstekte sizinle ilgili hiçbir bilgi gönderilmez; ECB sunucusu her web isteğinde olduğu gibi IP adresini görebilir.
 - İkonlar yalnızca genel kategorileri gösterir; hiçbir markanın logosunu taklit etmez.
 - Kenar ışıklandırma (yalnız Android, yalnız siz açarsanız): "Bildirim erişimi" yalnızca *yeni bir bildirim geldi* bilgisini kullanır; bildirimin başlığı, metni veya göndereni okunmaz, saklanmaz, hiçbir yere gönderilmez. "Diğer uygulamaların üzerinde göster" izni yalnız kenar ışığını çizmek içindir. İkisini de sistem ayarlarından istediğiniz an kapatabilirsiniz.
 - Dinamik bildirim adası (yalnız Android, yalnız siz açarsanız): bildirimi gönderen uygulamanın simgesi ve adı ekranda birkaç saniye gösterilir; "Bildirim başlığını göster"i açarsanız başlık da gösterilir. Hiçbir bildirim içeriği saklanmaz veya gönderilmez; kilit ekranında gösterilmez. Erişilebilirlik hizmeti kullanılmaz.
@@ -25,6 +27,8 @@ _Son güncelleme / Last updated: 2026-11-26_
 - Files (PNG, WAV) are saved only when you ask, to the place you choose in the system "Save as" dialog.
 - The app **never changes** your lock screen, wallpaper, launcher icons or ringtone by itself; you choose the saved file.
 - Battery level is shown only on the clock and board screens while open; it is not stored.
+- Home-screen widgets: prayer times and qibla are computed on the device from the coordinates of the city you pick from a list; no location permission is requested. Daily puzzle, habit and counter data stay on the device.
+- Exchange-rate widget (only if you add it): the European Central Bank's public daily rates file (ecb.europa.eu) is downloaded at most every 6 hours. No information about you is sent; as with any web request, the ECB server can see the IP address.
 - Icons show generic categories only; they don't imitate any brand's logo.
 - Edge lighting (Android only, only if you turn it on): "Notification access" uses only the fact that *a new notification arrived*; its title, text or sender is never read, stored or sent anywhere. "Display over other apps" is used only to draw the edge glow. You can turn both off any time in system settings.
 - Notification island (Android only, only if you turn it on): the icon and name of the app that posted a notification are shown on screen for a few seconds; if you turn on "Show notification titles", the title is shown too. No notification content is stored or sent; nothing is shown on the lock screen. No accessibility service is used.

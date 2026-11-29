@@ -4,3 +4,8 @@
 "w_countdown" = "Odliczanie";
 "w_note" = "Notatka";
 "w_battery" = "Bateria";
+"w_prayer" = "Pora modlitwy i kibla";
+"w_puzzle" = "Zagadka dnia";
+"w_habit" = "Nawyk";
+"w_tally" = "Licznik";
+"w_fx" = "Kurs walut";
