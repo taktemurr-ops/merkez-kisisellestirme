@@ -36,7 +36,7 @@ jobs:
           channel: stable
           cache: true
       - run: |
-          flutter create --platforms=ios --org com.gamestudio100 --project-name merkez_kisisellestirme .
+          flutter create --platforms=android,ios --org com.gamestudio100 --project-name merkez_kisisellestirme .
           python tool/patch_platforms.py
           flutter pub get
           dart run flutter_launcher_icons
