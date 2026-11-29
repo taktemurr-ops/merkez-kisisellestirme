@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">निजीकरण</string>
+    <string name="tile_label">नमाज़ का समय और क़िबला · आज की पहेली</string>
+    <string name="empty_hint">फ़ोन के ऐप में नमाज़ का समय या आज की पहेली विजेट जोड़ें।</string>
+</resources>

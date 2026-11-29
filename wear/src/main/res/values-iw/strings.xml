@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">התאמה אישית</string>
+    <string name="tile_label">זמני תפילה וקיבלה · חידת היום</string>
+    <string name="empty_hint">הוסיפו באפליקציה בטלפון את הווידג׳ט של זמני התפילה או החידה היומית.</string>
+</resources>

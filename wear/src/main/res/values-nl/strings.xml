@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Personaliseren</string>
+    <string name="tile_label">Gebedstijd en qibla · Puzzel van de dag</string>
+    <string name="empty_hint">Voeg in de app op je telefoon de widget gebedstijd of dagpuzzel toe.</string>
+</resources>

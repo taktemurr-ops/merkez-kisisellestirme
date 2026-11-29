@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ปรับแต่ง</string>
+    <string name="tile_label">เวลาละหมาดและกิบลัต · ปริศนาประจำวัน</string>
+    <string name="empty_hint">เพิ่มวิดเจ็ตเวลาละหมาดหรือปริศนาประจำวันในแอปบนโทรศัพท์</string>
+</resources>

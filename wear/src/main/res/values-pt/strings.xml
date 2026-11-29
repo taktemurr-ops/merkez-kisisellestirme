@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Personalizar</string>
+    <string name="tile_label">Horário de oração e qibla · Desafio do dia</string>
+    <string name="empty_hint">Adicione no app do celular o widget de horário de oração ou do desafio do dia.</string>
+</resources>

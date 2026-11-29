@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Testreszabás</string>
+    <string name="tile_label">Imaidő és kibla · Napi fejtörő</string>
+    <string name="empty_hint">A telefonos alkalmazásban add hozzá az imaidő vagy a napi rejtvény widgetet.</string>
+</resources>

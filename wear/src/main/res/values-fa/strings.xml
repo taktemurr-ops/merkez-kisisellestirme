@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">شخصی‌سازی</string>
+    <string name="tile_label">اوقات شرعی و قبله · معمای روز</string>
+    <string name="empty_hint">در برنامهٔ گوشی، ویجت اوقات شرعی یا معمای روز را اضافه کن.</string>
+</resources>

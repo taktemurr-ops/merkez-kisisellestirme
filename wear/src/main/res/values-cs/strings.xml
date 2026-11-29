@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Přizpůsobení</string>
+    <string name="tile_label">Čas modlitby a kibla · Hádanka dne</string>
+    <string name="empty_hint">V aplikaci v telefonu přidej widget času modlitby nebo hádanky dne.</string>
+</resources>

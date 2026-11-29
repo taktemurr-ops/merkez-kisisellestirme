@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Personalizacja</string>
+    <string name="tile_label">Pora modlitwy i kibla · Zagadka dnia</string>
+    <string name="empty_hint">Dodaj w aplikacji na telefonie widżet pory modlitwy lub łamigłówki dnia.</string>
+</resources>

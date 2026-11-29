@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Εξατομίκευση</string>
+    <string name="tile_label">Ώρα προσευχής και κίμπλα · Γρίφος της ημέρας</string>
+    <string name="empty_hint">Πρόσθεσε στην εφαρμογή του κινητού το widget ώρας προσευχής ή γρίφου της ημέρας.</string>
+</resources>

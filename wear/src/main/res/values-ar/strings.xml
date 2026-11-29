@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">التخصيص</string>
+    <string name="tile_label">مواقيت الصلاة والقبلة · لغز اليوم</string>
+    <string name="empty_hint">أضف أداة مواقيت الصلاة أو لغز اليوم في التطبيق على هاتفك.</string>
+</resources>

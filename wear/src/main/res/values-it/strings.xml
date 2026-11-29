@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Personalizza</string>
+    <string name="tile_label">Orario preghiera e qibla · Rompicapo del giorno</string>
+    <string name="empty_hint">Aggiungi nell’app sul telefono il widget dell’orario di preghiera o del rompicapo del giorno.</string>
+</resources>

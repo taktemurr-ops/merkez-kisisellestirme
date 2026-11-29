@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Оформление</string>
+    <string name="tile_label">Время намаза и кибла · Головоломка дня</string>
+    <string name="empty_hint">Добавь в приложении на телефоне виджет времени намаза или головоломки дня.</string>
+</resources>

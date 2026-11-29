@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Personalisieren</string>
+    <string name="tile_label">Gebetszeit &amp; Qibla · Tagesrätsel</string>
+    <string name="empty_hint">Füge in der App auf deinem Handy das Gebetszeit- oder Tagesrätsel-Widget hinzu.</string>
+</resources>

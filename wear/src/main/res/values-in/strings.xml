@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Personalisasi</string>
+    <string name="tile_label">Waktu salat &amp; kiblat · Teka-teki harian</string>
+    <string name="empty_hint">Tambahkan widget waktu salat atau teka-teki harian di aplikasi ponsel.</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ذاتی بنائیں</string>
+    <string name="tile_label">نماز کا وقت اور قبلہ · آج کی پہیلی</string>
+    <string name="empty_hint">فون کی ایپ میں نماز کے وقت یا آج کی پہیلی کا ویجٹ شامل کریں۔</string>
+</resources>
