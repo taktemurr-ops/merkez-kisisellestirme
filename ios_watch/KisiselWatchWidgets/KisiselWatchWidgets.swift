@@ -44,9 +44,11 @@ struct WatchComplicationView: View {
                     .minimumScaleFactor(0.5)
                     .padding(2)
             }
+#if os(watchOS)
         case .accessoryCorner:
             Text(big).font(.system(size: 14, weight: .bold, design: .rounded))
                 .widgetLabel { Text(small) }
+#endif
         default:
             VStack(alignment: .leading, spacing: 1) {
                 Text(entry.data?.title ?? "").font(.caption2).foregroundColor(.secondary).lineLimit(1)
@@ -80,7 +82,15 @@ struct WatchComplication: Widget {
             WatchComplicationView(type: type, entry: entry).clearWidgetBackground()
         }
         .configurationDisplayName(name)
-        .supportedFamilies([.accessoryRectangular, .accessoryInline, .accessoryCircular, .accessoryCorner])
+        .supportedFamilies(families)
+    }
+
+    private var families: [WidgetFamily] {
+#if os(watchOS)
+        [.accessoryRectangular, .accessoryInline, .accessoryCircular, .accessoryCorner]
+#else
+        [.accessoryRectangular, .accessoryInline, .accessoryCircular]
+#endif
     }
 }
 
