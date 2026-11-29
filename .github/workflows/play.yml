@@ -143,6 +143,9 @@ jobs:
           grep -q 'applicationId = "com.gamestudio100.merkez_kisisellestirme"' android/app/build.gradle.kts \
             || { echo "::error::applicationId beklenen com.gamestudio100.merkez_kisisellestirme değil"; grep -n applicationId android/app/build.gradle.kts; exit 1; }
           if [ "$SIGNED" = 1 ]; then grep -q gs100Release android/app/build.gradle.kts || { echo "::error::Yayın imzası Gradle'a eklenmedi"; exit 1; }; fi
+      - name: Saat pilotu (yalnız vars.KISISEL_WEAR == '1'; telefona saat köprüsü + Wear OS modülü)
+        if: ${{ vars.KISISEL_WEAR == '1' }}
+        run: python tool/add_wear.py --phone
       - run: flutter pub get
       - name: Uygulama simgeleri ve açılış ekranı
         run: |
@@ -185,6 +188,11 @@ jobs:
           mkdir -p meta
           if [ -f build/app/outputs/mapping/release/mapping.txt ]; then cp build/app/outputs/mapping/release/mapping.txt meta/mapping.txt; fi
           (cd build/symbols && zip -qr ../../meta/dart-symbols.zip .)
+          # Saat pilotu: Wear OS paketi ayrı AAB (aynı uygulama kimliği, ayrı sürüm kodu).
+          if [ -d android/wear ]; then
+            (cd android && WEAR_VERSION_CODE=$((VERSION_CODE + 100000000)) ./gradlew --no-daemon :wear:bundleRelease)
+            cp "$(find . -path '*outputs/bundle/release/wear-release.aab' | head -1)" "out/$HUB-$VERSION_NAME-wear.aab"
+          fi
           ls -la out meta
       - name: İmza denetimi (hata ayıklama anahtarı Play'e gitmesin)
         if: env.SIGNED == '1'

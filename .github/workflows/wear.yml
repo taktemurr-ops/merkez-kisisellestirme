@@ -63,7 +63,11 @@ jobs:
           stat -c %s build/app/outputs/flutter-apk/app-arm64-v8a-release.apk > bridge.txt
       - name: Boyut özeti
         run: |
-          W=$(stat -c %s android/wear/build/outputs/apk/release/wear-release.apk)
+          WAPK=$(find . -path '*outputs/apk/release/wear-release.apk' | head -1)
+          W=$(stat -c %s "$WAPK")
+          mkdir -p wear-out/release wear-out/debug
+          cp "$WAPK" wear-out/release/
+          cp "$(find . -path '*outputs/apk/debug/wear-debug.apk' | head -1)" wear-out/debug/
           B=$(cat base.txt); K=$(cat bridge.txt)
           echo "BOYUT|telefon_arm64_kopru_yok|$B"
           echo "BOYUT|telefon_arm64_kopru_var|$K"
@@ -79,9 +83,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: wear-apk
-          path: |
-            android/wear/build/outputs/apk/release/wear-release.apk
-            android/wear/build/outputs/apk/debug/wear-debug.apk
+          path: wear-out
           if-no-files-found: error
 
   # Öykünücüde görüntü: saat uygulaması ve karo (örnek veriyle). Bilgi amaçlı.

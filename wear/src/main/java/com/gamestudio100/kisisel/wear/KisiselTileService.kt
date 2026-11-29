@@ -110,9 +110,9 @@ class KisiselTileService : TileService() {
 
     companion object {
         const val RES_VERSION = "1"
-        const val FG = 0xFFFFFFFF.toInt()
-        const val SUB = 0xFFB8C4D6.toInt()
-        const val ACCENT = 0xFF4FD1C5.toInt()
-        const val GOLD = 0xFFF6E05E.toInt()
+        val FG = 0xFFFFFFFF.toInt()
+        val SUB = 0xFFB8C4D6.toInt()
+        val ACCENT = 0xFF4FD1C5.toInt()
+        val GOLD = 0xFFF6E05E.toInt()
     }
 }
