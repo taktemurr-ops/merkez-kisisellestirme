@@ -58,6 +58,18 @@ struct WatchComplicationView: View {
     }
 }
 
+extension View {
+    /// watchOS 10+: komplikasyon arka planı sistemin (saydam) arka planıdır.
+    @ViewBuilder
+    func clearWidgetBackground() -> some View {
+        if #available(watchOS 10.0, *) {
+            containerBackground(.clear, for: .widget)
+        } else {
+            self
+        }
+    }
+}
+
 struct WatchComplication: Widget {
     let kind: String
     let type: String
@@ -65,11 +77,7 @@ struct WatchComplication: Widget {
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: WatchProvider(type: type)) { entry in
-            if #available(watchOS 10.0, *) {
-                WatchComplicationView(type: type, entry: entry).containerBackground(.clear, for: .widget)
-            } else {
-                WatchComplicationView(type: type, entry: entry)
-            }
+            WatchComplicationView(type: type, entry: entry).clearWidgetBackground()
         }
         .configurationDisplayName(name)
         .supportedFamilies([.accessoryRectangular, .accessoryInline, .accessoryCircular, .accessoryCorner])
