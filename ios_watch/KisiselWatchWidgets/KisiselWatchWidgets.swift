@@ -72,20 +72,25 @@ extension View {
     }
 }
 
-struct WatchComplication: Widget {
-    let kind: String
-    let type: String
-    let name: LocalizedStringKey
+// WidgetKit `Widget` protokolü parametresiz `init()` ister.
+protocol ComplicationKind { static var type: String { get } }
+enum PrayerComplication: ComplicationKind { static let type = "prayer" }
+enum PuzzleComplication: ComplicationKind { static let type = "puzzle" }
+
+struct WatchComplication<K: ComplicationKind>: Widget {
+    init() {}
 
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: WatchProvider(type: type)) { entry in
+        let type = K.type
+        let name: String = "w_" + type
+        return StaticConfiguration(kind: "KisiselWatch." + type, provider: WatchProvider(type: type)) { entry in
             WatchComplicationView(type: type, entry: entry).clearWidgetBackground()
         }
-        .configurationDisplayName(name)
-        .supportedFamilies(families)
+        .configurationDisplayName(LocalizedStringKey(name))
+        .supportedFamilies(Self.families)
     }
 
-    private var families: [WidgetFamily] {
+    private static var families: [WidgetFamily] {
 #if os(watchOS)
         [.accessoryRectangular, .accessoryInline, .accessoryCircular, .accessoryCorner]
 #else
@@ -97,7 +102,7 @@ struct WatchComplication: Widget {
 @main
 struct KisiselWatchWidgetBundle: WidgetBundle {
     var body: some Widget {
-        WatchComplication(kind: "KisiselWatch.prayer", type: "prayer", name: "w_prayer")
-        WatchComplication(kind: "KisiselWatch.puzzle", type: "puzzle", name: "w_puzzle")
+        WatchComplication<PrayerComplication>()
+        WatchComplication<PuzzleComplication>()
     }
 }

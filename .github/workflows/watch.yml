@@ -46,8 +46,50 @@ jobs:
           gem install xcodeproj --no-document
           ruby tool/add_ios_widget.rb
           ruby tool/add_watch.rb
+      - name: Saat uygulaması simülatör derlemesi (tam derleyici çıktısı)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/Runner.xcodeproj -target KisiselWatch -sdk watchsimulator \
+            -configuration Debug CODE_SIGNING_ALLOWED=NO build > watch_sim_build.log 2>&1 \
+            || { grep -n -B3 -A12 "error:" watch_sim_build.log | head -300; tail -40 watch_sim_build.log; exit 1; }
+          ls ios/build/Debug-watchsimulator/KisiselWatch.app ios/build/Debug-watchsimulator/KisiselWatch.app/PlugIns
+      - name: Saat simülatörü görüntüsü
+        run: |
+          xcrun simctl list runtimes | grep -i watch || true
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          w=[x['udid'] for k,v in d.items() if 'watchOS' in k for x in v if 'Apple Watch' in x['name']]
+          print(w[-1] if w else '')")
+          if [ -z "$UDID" ]; then
+            RT=$(xcrun simctl list runtimes -j | python3 -c "import json,sys;r=[x['identifier'] for x in json.load(sys.stdin)['runtimes'] if x['platform']=='watchOS' and x['isAvailable']];print(r[-1] if r else '')")
+            DT=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys;t=[x['identifier'] for x in json.load(sys.stdin)['devicetypes'] if 'Apple Watch' in x['name']];print(t[-1] if t else '')")
+            [ -n "$RT" ] && [ -n "$DT" ] || { echo "::warning::watchOS simülatörü yok; görüntü atlandı"; exit 0; }
+            UDID=$(xcrun simctl create kisisel-watch "$DT" "$RT")
+          fi
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" ios/build/Debug-watchsimulator/KisiselWatch.app
+          xcrun simctl launch "$UDID" com.gamestudio100.merkezKisisellestirme.watchkitapp -kisiselDemo -AppleLanguages "(tr)" -AppleLocale tr_TR
+          sleep 12
+          mkdir -p watch_shots
+          xcrun simctl io "$UDID" screenshot watch_shots/watch_tr.png
+          xcrun simctl terminate "$UDID" com.gamestudio100.merkezKisisellestirme.watchkitapp || true
+          xcrun simctl launch "$UDID" com.gamestudio100.merkezKisisellestirme.watchkitapp -AppleLanguages "(ar)" -AppleLocale ar_SA
+          sleep 8
+          xcrun simctl io "$UDID" screenshot watch_shots/watch_ar.png
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: watch-shots
+          path: |
+            watch_shots/
+            watch_sim_build.log
+          retention-days: 7
       - name: Build iOS (unsigned, saat uygulamasıyla)
-        run: flutter build ios --release --no-codesign
+        run: |
+          flutter build ios --release --no-codesign -v > ios_build.log 2>&1 \
+            || { grep -n -B3 -A12 "error:" ios_build.log | head -300; tail -60 ios_build.log; exit 1; }
       - name: Saat uygulaması pakette mi
         run: |
           ls -la build/ios/iphoneos/Runner.app/Watch

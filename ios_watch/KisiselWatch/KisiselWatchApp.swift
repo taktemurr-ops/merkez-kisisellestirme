@@ -8,6 +8,10 @@ final class WatchReceiver: NSObject, WCSessionDelegate, ObservableObject {
     @Published var tick = 0
 
     func start() {
+#if DEBUG
+        // Simülatör görüntüsü için örnek veri (yalnız hata ayıklama derlemesi).
+        if ProcessInfo.processInfo.arguments.contains("-kisiselDemo") { seedDemo() }
+#endif
         guard WCSession.isSupported() else { return }
         WCSession.default.delegate = self
         WCSession.default.activate()
@@ -21,6 +25,24 @@ final class WatchReceiver: NSObject, WCSessionDelegate, ObservableObject {
         WidgetCenter.shared.reloadAllTimelines()
         DispatchQueue.main.async { self.tick += 1 }
     }
+
+#if DEBUG
+    private func seedDemo() {
+        let ms = { (d: Date) in Int(d.timeIntervalSince1970 * 1000) }
+        let now = Date()
+        func json(_ o: [String: Any]) -> String {
+            String(data: try! JSONSerialization.data(withJSONObject: o), encoding: .utf8)!
+        }
+        store([
+            "w_prayer": json(["title": "İstanbul · Kıble 151°",
+                              "sched": [["t": ms(now.addingTimeInterval(-1800)), "big": "İkindi 15:04",
+                                         "small": "Akşam 17:21 · 1 sa 47 dk"]]]),
+            "w_puzzle": json(["title": "Günün bulmacası",
+                              "sched": [["t": ms(now.addingTimeInterval(-60)), "big": "7 4 _ 1",
+                                         "small": "Seri: 12 gün"]]]),
+        ])
+    }
+#endif
 
     func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
         if !session.receivedApplicationContext.isEmpty { store(session.receivedApplicationContext) }

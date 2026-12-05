@@ -163,16 +163,30 @@ extension View {
     }
 }
 
-struct TileWidget: Widget {
-    let kind: String
-    let type: String
-    let name: LocalizedStringKey
+// WidgetKit `Widget` protokolü parametresiz `init()` ister; her tür kendi
+// küçük tipiyle (TileKind) tanımlanır.
+protocol TileKind { static var type: String { get } }
+enum ClockTile: TileKind { static let type = "clock" }
+enum DateTile: TileKind { static let type = "date" }
+enum CountdownTile: TileKind { static let type = "countdown" }
+enum NoteTile: TileKind { static let type = "note" }
+enum BatteryTile: TileKind { static let type = "battery" }
+enum PrayerTile: TileKind { static let type = "prayer" }
+enum PuzzleTile: TileKind { static let type = "puzzle" }
+enum HabitTile: TileKind { static let type = "habit" }
+enum TallyTile: TileKind { static let type = "tally" }
+enum FxTile: TileKind { static let type = "fx" }
+
+struct TileWidget<K: TileKind>: Widget {
+    init() {}
 
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: kind, provider: TileProvider(type: type)) { entry in
+        let type = K.type
+        let name: String = "w_" + type
+        return StaticConfiguration(kind: "KisiselWidgets." + type, provider: TileProvider(type: type)) { entry in
             TileView(type: type, entry: entry)
         }
-        .configurationDisplayName(name)
+        .configurationDisplayName(LocalizedStringKey(name))
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -182,15 +196,15 @@ struct TileWidget: Widget {
 @main
 struct KisiselWidgetBundle: WidgetBundle {
     var body: some Widget {
-        TileWidget(kind: "KisiselWidgets.clock", type: "clock", name: "w_clock")
-        TileWidget(kind: "KisiselWidgets.date", type: "date", name: "w_date")
-        TileWidget(kind: "KisiselWidgets.countdown", type: "countdown", name: "w_countdown")
-        TileWidget(kind: "KisiselWidgets.note", type: "note", name: "w_note")
-        TileWidget(kind: "KisiselWidgets.battery", type: "battery", name: "w_battery")
-        TileWidget(kind: "KisiselWidgets.prayer", type: "prayer", name: "w_prayer")
-        TileWidget(kind: "KisiselWidgets.puzzle", type: "puzzle", name: "w_puzzle")
-        TileWidget(kind: "KisiselWidgets.habit", type: "habit", name: "w_habit")
-        TileWidget(kind: "KisiselWidgets.tally", type: "tally", name: "w_tally")
-        TileWidget(kind: "KisiselWidgets.fx", type: "fx", name: "w_fx")
+        TileWidget<ClockTile>()
+        TileWidget<DateTile>()
+        TileWidget<CountdownTile>()
+        TileWidget<NoteTile>()
+        TileWidget<BatteryTile>()
+        TileWidget<PrayerTile>()
+        TileWidget<PuzzleTile>()
+        TileWidget<HabitTile>()
+        TileWidget<TallyTile>()
+        TileWidget<FxTile>()
     }
 }
