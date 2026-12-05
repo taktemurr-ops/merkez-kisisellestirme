@@ -78,6 +78,20 @@ jobs:
           xcrun simctl launch "$UDID" com.gamestudio100.merkezKisisellestirme.watchkitapp -AppleLanguages "(ar)" -AppleLocale ar_SA
           sleep 8
           xcrun simctl io "$UDID" screenshot watch_shots/watch_ar.png
+      - name: Görüntüler günlüğe (inceleme için, JPEG base64)
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import base64, glob, io, os
+          from PIL import Image
+          for f in sorted(glob.glob('watch_shots/*.png')):
+              im = Image.open(f).convert('RGB')
+              buf = io.BytesIO(); im.save(buf, 'JPEG', quality=85)
+              b = base64.b64encode(buf.getvalue()).decode(); tag = os.path.basename(f)
+              for i in range(0, len(b), 3000):
+                  print(f'B64|{tag}|{b[i:i+3000]}')
+              print(f'B64END|{tag}|{len(buf.getvalue())}')
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
