@@ -62,6 +62,8 @@ def settings(target, name, bundle_id, generated, extra = {})
     s['GENERATE_INFOPLIST_FILE'] = 'NO'
     s['SKIP_INSTALL'] = 'YES'
     s['ENABLE_BITCODE'] = 'NO'
+    # Hedef Swift ayarlarıyla açılmadığından Debug'da DEBUG koşulu elle verilir.
+    s['SWIFT_ACTIVE_COMPILATION_CONDITIONS'] = c.name == 'Debug' ? 'DEBUG' : ''
     extra.each { |k, v| s[k] = v }
   end
 end
