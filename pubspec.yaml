@@ -18,60 +18,60 @@ dependencies:
   kisisel_motoru:
     git:
       url: https://github.com/taktemurr-ops/kisisel-motoru
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: ca0b99f4865e774dbb1ff6c447c59f8687b9a44e
   # Merkezdeki araçlar (her biri kendi deposunda)
   uyg_canli_duvar_kagidi:
     git:
       url: https://github.com/taktemurr-ops/uyg-canli-duvar-kagidi
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: 9dc2388e402b76afefa47005616cda8f9fe7208e
   uyg_widget_paketi:
     git:
       url: https://github.com/taktemurr-ops/uyg-widget-paketi
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: 66038585e585127f129b5b0ccc9f208a94fac20e
   uyg_ozgun_ikon_paketi:
     git:
       url: https://github.com/taktemurr-ops/uyg-ozgun-ikon-paketi
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: 036dd15c17aa3be236168c7369a1eadd9073246f
   uyg_bildirim_ve_zil_sesi_paketi:
     git:
       url: https://github.com/taktemurr-ops/uyg-bildirim-ve-zil-sesi-paketi
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: 96d69e4ac13653b161c6cab2082e422c181f766a
   uyg_kilit_ekrani_saati:
     git:
       url: https://github.com/taktemurr-ops/uyg-kilit-ekrani-saati
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: 129f541b14a96b346381f70f98bb09aedcc0af3c
   uyg_renk_paleti_uretici:
     git:
       url: https://github.com/taktemurr-ops/uyg-renk-paleti-uretici
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: 772c2f42a87d94b1512cbb21babc1f078fbd861b
   uyg_sik_yazi_uretici:
     git:
       url: https://github.com/taktemurr-ops/uyg-sik-yazi-uretici
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: cf66691358e470e0e2fc730fa5d7543d8b8ac5ac
   uyg_kenar_isiklandirma:
     git:
       url: https://github.com/taktemurr-ops/uyg-kenar-isiklandirma
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: 2c34d8c6bcee5e858539d952ea8b646ebb715081
   uyg_sarj_animasyonu:
     git:
       url: https://github.com/taktemurr-ops/uyg-sarj-animasyonu
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: 90df412fffa1b4b86f1c30b426730af95606c4cf
   uyg_dinamik_ada:
     git:
       url: https://github.com/taktemurr-ops/uyg-dinamik-ada
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: 145953b70d3983de5e79d2bb76a319dede1a1b12
   uyg_her_zaman_acik_ekran:
     git:
       url: https://github.com/taktemurr-ops/uyg-her-zaman-acik-ekran
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: edb7b49e894775ffeb308f85a6a368ca33b4397e
   uyg_arama_flasi:
     git:
       url: https://github.com/taktemurr-ops/uyg-arama-flasi
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: cc4950615078d09b9f1d0601d3a0ba1a5a4a0eb8
   uyg_estetik_ana_ekran:
     git:
       url: https://github.com/taktemurr-ops/uyg-estetik-ana-ekran
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: a54574549432093752e189351a7634366ece6230
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^2.6.1
@@ -89,7 +89,7 @@ dependency_overrides:
   kisisel_motoru:
     git:
       url: https://github.com/taktemurr-ops/kisisel-motoru
-      ref: afd96da45d4f377fb9da2c8c2c44922345498c00
+      ref: ca0b99f4865e774dbb1ff6c447c59f8687b9a44e
 
 dev_dependencies:
   flutter_test:
