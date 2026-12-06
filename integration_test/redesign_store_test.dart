@@ -235,6 +235,7 @@ void main() {
     final shown = subject ?? cfg.tools.first;
     Map<String, String> captions(String lang) => storeAppCaptions(lang,
         hubTagline: Strings.pick(cfg.tagline, lang),
+        hubTitle: Strings.pick(cfg.title, lang),
         tool: Strings.pick(shown.title, lang),
         toolTagline: Strings.pick(shown.tagline, lang));
     // Canlı Duvar Kağıdı ekranı tasarımdaki (17_Kisisellestirme) gün batımı
