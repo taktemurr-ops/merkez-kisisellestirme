@@ -13,12 +13,12 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: b814c53c3f04f05a48cfa0cddf334ea934e72717
+      ref: ae187db0c861adc9ef0a5fc4e5aa5dee0ba60820
   # Araçların ortak motoru
   kisisel_motoru:
     git:
       url: https://github.com/taktemurr-ops/kisisel-motoru
-      ref: ca0b99f4865e774dbb1ff6c447c59f8687b9a44e
+      ref: d4a8774086e10a82afb2005dff157391fa283a2d
   # Merkezdeki araçlar (her biri kendi deposunda)
   uyg_canli_duvar_kagidi:
     git:
@@ -85,11 +85,11 @@ dependency_overrides:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: b814c53c3f04f05a48cfa0cddf334ea934e72717
+      ref: ae187db0c861adc9ef0a5fc4e5aa5dee0ba60820
   kisisel_motoru:
     git:
       url: https://github.com/taktemurr-ops/kisisel-motoru
-      ref: ca0b99f4865e774dbb1ff6c447c59f8687b9a44e
+      ref: d4a8774086e10a82afb2005dff157391fa283a2d
 
 dev_dependencies:
   flutter_test:
